@@ -19,12 +19,11 @@ def display_question(word_in_question, correct_word, all_words):
     print(f"A: {options[0]}")
     print(f"B: {options[1]}")
     print(f"C: {options[2]}")
-    
     return options
 
 def check_answer(user_choice, mapping, correct_answer):
-    # mapping = {'A': 'Umywalka', 'B': 'Prysznic', 'C': 'Lustro'}
-    pass
+    return mapping.get(user_choice) == correct_answer
+    
 
 def main():
     score = 0
@@ -45,3 +44,6 @@ def main():
             score += 1
 
     print(f"Koniec quizu! Twój wynik: {score}/10")
+
+    if __name__ == "__main__":
+        main()
