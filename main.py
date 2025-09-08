@@ -23,7 +23,7 @@ def display_question(word_in_question, correct_word, all_words):
 
 def check_answer(user_choice, mapping, correct_answer):
     return mapping.get(user_choice) == correct_answer
-    
+          
 
 def main():
     score = 0
@@ -39,11 +39,22 @@ def main():
         # mapowanie do liter A,B,C
         mapping = {'A': options[0], 'B': options[1], 'C': options[2]}
         
-        user_choice = input("Wybierz A, B lub C: ").upper()
+        # wymuszamy tylko A, B lub C
+        while True:
+            user_choice = input("Wybierz A, B lub C: ").upper()
+            if user_choice in ['A', 'B', 'C']:
+                break
+            else:
+                print("Niepoprawny wybór! Wpisz tylko A, B lub C.")
+
         if check_answer(user_choice, mapping, correct_word):
             score += 1
+            print(f"Poprawnie! Twój wynik: {score}")
+        else:
+            print(f"Ha! Źle! Poprawna odpowiedź: {correct_word}. Twój wynik: {score}")
 
     print(f"Koniec quizu! Twój wynik: {score}/10")
 
-    if __name__ == "__main__":
-        main()
+
+if __name__ == "__main__":
+    main()
